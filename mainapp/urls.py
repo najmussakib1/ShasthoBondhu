@@ -1,0 +1,30 @@
+
+from django.urls import path,include
+from .views import *
+urlpatterns = [
+    path('',home,name='home'),
+    path('detect/<str:symptoms>/',detect,name='ditect'),
+    path('register/',registeruser,name='register'),
+    path('signin/',signinuser,name='signin'),
+    path('signout/',signout,name='signout'),
+    path('suggestion/<str:cycle>/',suggestion,name='suggestion'),
+    path('calculate-calories/<str:food>/',calculate_calories,name='calculate_calories'),
+    path('predict_doctors/<str:diseases>/',doctors,name='doctors'),
+    path('profile/',userprofile,name='profile'),
+    path('updateprofile/',updateprofile,name='updateprofile'),
+    path('book-appointment/<str:name>/',bookapp,name='bookapp'),
+    path('book-ambulance/',bookambulance,name='ambulance'),
+    path('chat/',chat,name='chat'),
+    path('add_activity/',add_activity,name='add_activity'),
+    path('medicine/',medicine,name='medicine'),
+    path('search/',search,name='search'),
+    path('order/<str:medname>/',order,name='order'),
+    path('pathology/',pathology,name='pathology'),
+    path('path_search/',path_search,name='path_search'),
+    path('pathology_book/<str:name>/',pathology_book,name='pathology_book'),
+    path('healthbot/',healthbot,name='healthbot'),
+    path('updatemedi/',updatemedi,name='updatemedi'),
+    path('consult/',consult,name='consult'),
+    path('goals/',goals,name='goals'),
+    path('about/',about,name='goals'),
+]

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}About Us - ShasthoBondhu{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 dark:bg-gray-900 py-16">
+  <div class="container mx-auto px-6 lg:px-12">
+    
+    <!-- About Section -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">About ShasthoBondhu</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+        ShasthoBondhu is a smart healthcare platform designed to make medical services more accessible and personalized for everyone. 
+        With features like AI-powered doctor prediction, appointment booking, activity tracking, and medication recommendations, 
+        we aim to bridge the gap between traditional healthcare and modern technology.
+      </p>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mt-4">
+        Our mission is to create a healthier nation through innovation, smart solutions, and a user-friendly digital experience.
+      </p>
+    </div>
+
+    <!-- Team Section Title -->
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800 dark:text-white">Meet Our Team</h2>
+      <p class="text-gray-500 dark:text-gray-400">The minds behind ShasthoBondhu</p>
+    </div>
+
+    <!-- Team Members -->
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      
+      <!-- Member 1 -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300">
+        <img class="w-28 h-28 mx-auto rounded-full mb-4" src="/static/sakib.jpg" alt="Team Member 1">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Md. Najmus Sakib</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Full Stack Web developer</p>
+        <p class="text-gray-600 dark:text-gray-400">Computer Science student at BUET. Experienced working with Machine Learning Modelsq and Artificial Intelligence. </p>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300">
+        <img class="w-28 h-28 mx-auto rounded-full mb-4" src="/static/shuvo.jpg" alt="Team Member 2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Jubayer Talukder</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Web Developer and Competetive Programmer</p>
+        <p class="text-gray-600 dark:text-gray-400">Computer Science student at BUET. Experienced working with full stack web development.</p>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300">
+        <img class="w-28 h-28 mx-auto rounded-full mb-4" src="/static/sumit.jpg" alt="Team Member 3">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Sumit Das Gupta</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">UI/UX designead Web developer</p>
+        <p class="text-gray-600 dark:text-gray-400">Computer Science student at BUET. Experienced working with full stack web development.</p>
+      </div>
+
+      <!-- Member 4 -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300">
+        <img class="w-28 h-28 mx-auto rounded-full mb-4" src="/static/oyeshi.jpeg" alt="Team Member 4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Tamanna Haque Oyeshi</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Programmer and Presentation</p>
+        <p class="text-gray-600 dark:text-gray-400">Computer Sciene student and BUET.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

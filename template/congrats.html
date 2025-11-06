@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Appointment Confirmed - ShasthoBondhu{% endblock %}
+
+{% block content %}
+<section class="bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg max-w-md w-full p-8 text-center">
+        <!-- Checkmark Icon -->
+        <div class="flex justify-center mb-6">
+            <svg class="w-16 h-16 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">Congratulations!</h1>
+
+        <!-- Message -->
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+            Your appointment has been successfully saved. Our representetive will contact you shortly!!
+        </p>
+
+
+        <!-- Back to Dashboard -->
+        <a href="/" class="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition duration-150">
+            Back to Dashboard
+        </a>
+    </div>
+</section>
+{% endblock %}

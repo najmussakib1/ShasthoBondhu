@@ -1,0 +1,886 @@
+{% extends 'base.html' %}
+{% block title %}ShasthoBondhu - Profile{% endblock %}
+
+{% block content %}
+{% if message %}
+<div class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50"> <!-- Adjust top value to match navbar height -->
+    <div id="toast-default" class="flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800" role="alert">
+        <div class="inline-flex items-center justify-center shrink-0 w-8 h-8 text-blue-500 bg-blue-100 rounded-lg dark:bg-blue-800 dark:text-blue-200">
+            <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.147 15.085a7.159 7.159 0 0 1-6.189 3.307A6.713 6.713 0 0 1 3.1 15.444c-2.679-4.513.287-8.737.888-9.548A4.373 4.373 0 0 0 5 1.608c1.287.953 6.445 3.218 5.537 10.5 1.5-1.122 2.706-3.01 2.853-6.14 1.433 1.049 3.993 5.395 1.757 9.117Z"/>
+            </svg>
+            <span class="sr-only">Fire icon</span>
+        </div>
+        <div class="ms-3 text-sm font-normal">{{message}}</div>
+        <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700" data-dismiss-target="#toast-default" aria-label="Close">
+            <span class="sr-only">Close</span>
+            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+            </svg>
+        </button>
+    </div>
+</div>
+{% endif %}
+
+<section class="bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg max-w-3xl w-full p-8">
+        <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-6 text-center">Your Health Profile</h1>
+<hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600">
+        {% if profile %}
+        <p class="text-white">Name: {{ request.user.first_name }}</p>
+        <form method="POST" action="/updateprofile/" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Date of Birth -->
+                <div>
+                    <label for="dob" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" value="{{ profile.dob|date:'Y-m-d' }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+
+                <!-- Gender -->
+                <div>
+                    <label for="gender" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Gender</label>
+                    <select id="gender" name="gender" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                        <option value="" {% if profile.gender == "" %}selected{% endif %}>Select</option>
+                        <option value="male" {% if profile.gender == "male" %}selected{% endif %}>Male</option>
+                        <option value="female" {% if profile.gender == "female" %}selected{% endif %}>Female</option>
+                        <option value="other" {% if profile.gender == "other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <!-- Blood Group -->
+                <div>
+                    <label for="blood_group" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Blood Group</label>
+                    <select id="blood_group" name="blood_group" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                        <option value="" {% if profile.blood_group == "" %}selected{% endif %}>Select</option>
+                        <option value="a+" {% if profile.blood_group == "a+" %}selected{% endif %}>A+</option>
+                        <option value="a-" {% if profile.blood_group == "a-" %}selected{% endif %}>A-</option>
+                        <option value="b+" {% if profile.blood_group == "b+" %}selected{% endif %}>B+</option>
+                        <option value="b-" {% if profile.blood_group == "b-" %}selected{% endif %}>B-</option>
+                        <option value="ab+" {% if profile.blood_group == "ab+" %}selected{% endif %}>AB+</option>
+                        <option value="ab-" {% if profile.blood_group == "ab-" %}selected{% endif %}>AB-</option>
+                        <option value="o+" {% if profile.blood_group == "o+" %}selected{% endif %}>O+</option>
+                        <option value="o-" {% if profile.blood_group == "o-" %}selected{% endif %}>O-</option>
+                    </select>
+                </div>
+
+                <!-- Age -->
+                <div>
+                    <label for="age" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Age</label>
+                    <input type="number" id="age" name="age" value="{{ age }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400" disabled>
+                </div>
+
+                <!-- Sleep Hours -->
+                <div>
+                    <label for="sleep_hours" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Daily Sleep Hours</label>
+                    <input type="number" step="0.1" id="sleep_hours" name="sleep_hours" value="{{ profile.sleep_hours }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+
+                <!-- Weight -->
+                <div>
+                    <label for="weight" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Weight (kg)</label>
+                    <input type="number" step="0.1" id="weight" name="weight" value="{{ profile.weight }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+
+                <!-- Height -->
+                <div>
+                    <label for="height" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Height (m)</label>
+                    <input type="number" step="0.01" id="height" name="height" value="{{ profile.height }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+
+                <!-- Exercise Minutes -->
+                <div>
+                    <label for="exercise_minutes" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Exercise (minutes/day)</label>
+                    <input type="number" id="exercise_minutes" name="exercise_minutes" value="{{ profile.exercise_minutes }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+                <div>
+                    <label for="bp" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Blood Pressure (systolic/diasystolic)</label>
+                    <input type="text" id="bp" name="bp" value="{{ profile.bp }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+
+                <!-- Smoke -->
+                <div>
+                    <label for="smoke" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Do you smoke?</label>
+                    <select id="smoke" name="smoke" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                        <option value="no" {% if profile.smoke == 'no' %}selected{% endif %}>No</option>
+                        <option value="yes" {% if profile.smoke == 'yes' %}selected{% endif %}>Yes</option>
+                        <option value="occasionally" {% if profile.smoke == 'occasionally' %}selected{% endif %}>Occasionally</option>
+                    </select>
+                </div>
+            </div>
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Disease history:</label>
+            <ul id="disease-list" class="list-disc pl-5 text-white">
+        {% for disease in diseases %}
+            <li>{{ disease }}</li>
+        {% empty %}
+            <li>No recorded diseases.</li>
+        {% endfor %}
+    </ul>
+    <input type="text" id="new-disease" name="disease"
+               class="bg-gray-50 border border-gray-300 rounded-lg p-2 flex-1 dark:bg-gray-700 dark:border-gray-600 text-white"
+               placeholder="Enter disease">
+            <div class="text-center mt-6">
+                <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition duration-150">
+                    Update Profile
+                </button>
+            </div>
+        </form>
+        {% else %}
+            <p class="text-center text-gray-600 dark:text-gray-300">No profile data available. Please complete your profile.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- medication support -->
+<!-- medication support -->
+<section class="bg-gray-100 dark:bg-gray-700 flex items-center justify-center p-6">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg max-w-3xl w-full p-8">
+        <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-6 text-center">Your Medication Routine</h1>
+        <hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600">
+
+        <form method="POST" action="/updatemedi/" class="space-y-6">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="breakfast" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Before/After Breakfast</label>
+                    <input type="text" id="breakfast" name="breakfast" value="{{ profile.medication_break }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+                <div>
+                    <label for="Lunch" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Before/After Lunch</label>
+                    <input type="text" id="Lunch" name="Lunch" value="{{ profile.medication_lunch }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+                <div>
+                    <label for="Dinner" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Before/After Dinner</label>
+                    <input type="text" id="Dinner" name="Dinner" value="{{ profile.medication_dinner }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+                </div>
+            </div>
+
+            <!-- Centered button -->
+            <div class="flex justify-center mt-6">
+                <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition duration-150">
+                    Update Medication Routine
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+
+{% if profile.consumed %}
+<!-- graph -->
+ <div class="text-center pb-6 w-full bg-gray-900">
+            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">
+                BMR and Consumed Food Analytics!
+            </h1>
+            <hr class="w-1/4 mx-auto h-1 bg-green-500 rounded border-0 dark:bg-green-600">
+        </div>
+<div class="w-full flex justify-center bg-gray-900 pb-7">
+<div class="max-w-sm w-full bg-white rounded-lg shadow-sm dark:bg-gray-800 p-4 md:p-6 ">
+  <div class="grid grid-cols-2">
+    <dl class="flex items-center">
+        <dt class="text-gray-500 dark:text-gray-400 text-sm font-normal me-1">BMR required:</dt>
+        <dd class="text-gray-900 text-sm dark:text-white font-semibold">{{profile.bmr}}</dd>
+    </dl>
+    <dl class="flex items-center justify-end">
+        <dt class="text-gray-500 dark:text-gray-400 text-sm font-normal me-1">Today consumed:</dt>
+        <dd class="text-gray-900 text-sm dark:text-white font-semibold">{{profile.consumed}}</dd>
+    </dl>
+  </div>
+
+  <div id="column-chart"></div>
+    <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between">
+      <div class="flex justify-between items-center pt-5">
+        <!-- Button -->
+        
+        <!-- Dropdown menu -->
+        
+      </div>
+    </div>
+</div>
+</div>
+{% endif %}
+
+{% if profile.bp %}
+
+<div class="text-center pb-6 w-full bg-gray-700">
+            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">
+                BP analytics
+            </h1>
+            <hr class="w-1/4 mx-auto h-1 bg-green-500 rounded border-0 dark:bg-green-600">
+        </div>
+<div class="flex justify-center items-center flex-col bg-gray-700 p-6">
+<div class="max-w-sm w-full bg-white rounded-lg shadow-sm dark:bg-gray-800 p-4 md:p-6">
+  <div class="flex justify-between">
+    <div>
+      <h5 class="leading-none text-3xl font-bold text-gray-900 dark:text-white pb-2">BP Today: {{profile.bp}}</h5>
+    </div>
+    <div
+      class="flex items-center px-2.5 py-0.5 text-base font-semibold text-green-500 dark:text-green-500 text-center">
+      12%
+      <svg class="w-3 h-3 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 14">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13V1m0 0L1 5m4-4 4 4"/>
+      </svg>
+    </div>
+  </div>
+  <div id="area-chart"></div>
+</div>
+</div>
+<script>
+
+const opt = {
+  chart: {
+    height: "100%",
+    maxWidth: "100%",
+    type: "area",
+    fontFamily: "Inter, sans-serif",
+    dropShadow: {
+      enabled: false,
+    },
+    toolbar: {
+      show: false,
+    },
+  },
+  tooltip: {
+    enabled: true,
+    x: {
+      show: false,
+    },
+  },
+  fill: {
+    type: "gradient",
+    gradient: {
+      opacityFrom: 0.55,
+      opacityTo: 0,
+      shade: "#1C64F2",
+      gradientToColors: ["#1C64F2"],
+    },
+  },
+  dataLabels: {
+    enabled: false,
+  },
+  stroke: {
+    width: 6,
+  },
+  grid: {
+    show: false,
+    strokeDashArray: 4,
+    padding: {
+      left: 2,
+      right: 2,
+      top: 0
+    },
+  },
+  series: [
+    {
+      name: "Sys Pressure",
+      data: [120,90,130,120,122,133],
+      color: "#1A56DB",
+    },
+  ],
+  xaxis: {
+    categories: ['Saturday', 'sunday', 'modnday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    labels: {
+      show: false,
+    },
+    axisBorder: {
+      show: false,
+    },
+    axisTicks: {
+      show: false,
+    },
+  },
+  yaxis: {
+    show: false,
+  },
+}
+
+if (document.getElementById("area-chart") && typeof ApexCharts !== 'undefined') {
+  const chart = new ApexCharts(document.getElementById("area-chart"), opt);
+  chart.render();
+}
+
+</script>
+{% endif %}
+
+
+{% if profile %}
+
+<div id="suggestion-result-container"
+     class="w-full bg-white dark:bg-gray-700 p-8"
+     data-age="{{ age }}"
+     data-sleep="{{ profile.sleep_hours }}"
+     data-weight="{{ profile.weight }}"
+     data-height="{{ profile.height }}"
+     data-exercise="{{ profile.exercise_minutes }}"
+     data-smoke="{{ profile.smoke }}">
+    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-4 text-center">
+        Personalized Health Suggestions
+    </h2>
+    <hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600">
+    <div id="suggestions-list" class="text-gray-700 dark:text-gray-300 text-center m-4">
+        Loading suggestions...
+    </div>
+    <div class="mt-4 text-center">
+    {% if diseases %}
+            <a href="/predict_doctors/{{ profile.disease_history }}/" 
+               class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition duration-150 mt-2">
+                Recommend Doctors
+            </a>
+    {% endif %}
+</div>
+
+</div>
+{% endif %}
+
+<div class="flex items-center justify-center bg-gray-700 text-white p-4">
+
+    <div class="w-full max-w-xl bg-gray-700 p-6 ">
+        <h2 class="text-xl font-bold mb-4 text-center text-blue-400">Activity Manager</h2>
+        <hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600 mb-7">
+        {% if daily_activity_exists %}
+        <div class="hidden" value="{{data}}" id="data"></div>
+        <div class="hidden" data-value="{{labels}}" id="labels"></div>
+            <div class="flex justify-center items-center">
+<div class="max-w-sm  w-full bg-white rounded-lg shadow-sm dark:bg-gray-800 p-4 md:p-6">
+  
+  <div class="flex justify-center flex-col items-center mb-3">
+      <div class="flex justify-center items-center">
+          <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white pe-1">Your Activities</h5>
+          <svg data-popover-target="chart-info" data-popover-placement="bottom" class="w-3.5 h-3.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white cursor-pointer ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm0 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm1-5.034V12a1 1 0 0 1-2 0v-1.418a1 1 0 0 1 1.038-.999 1.436 1.436 0 0 0 1.488-1.441 1.501 1.501 0 1 0-3-.116.986.986 0 0 1-1.037.961 1 1 0 0 1-.96-1.037A3.5 3.5 0 1 1 11 11.466Z"/>
+          </svg>
+          <div data-popover id="chart-info" role="tooltip" class="absolute z-10 invisible inline-block text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-xs opacity-0 w-72 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400">
+              <div class="p-3 space-y-2">
+                  <h3 class="font-semibold text-gray-900 dark:text-white">Activity Manager</h3>
+                  <p>Report helps navigate cumulative growth of community activities. Ideally, the chart should have a growing trend, as stagnating chart signifies a significant decrease of community activity.</p>
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+            </svg></a>
+              </div>
+              <div data-popper-arrow></div>
+          </div>
+        </div>
+  </div>
+
+
+  <!-- Donut Chart -->
+  <div class="py-6" id="donut-chart"></div>
+
+  <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between">
+    <div class="flex justify-between items-center pt-5 text-white">
+      <!-- Button -->
+      
+    </div>
+  </div>
+</div>
+</div>
+
+
+        {% else %}
+            <!-- Form to add activities -->
+            <form id="activityForm" method="POST" action="/add_activity/" class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                {% csrf_token %}
+                <h2 class="text-xl font-bold mb-4 text-center text-blue-400">Add Today's Activities</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block mb-1 text-gray-200">Start Time</label>
+                        <input type="time" id="startTime" class="border border-gray-600 rounded-lg p-2 w-full bg-gray-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block mb-1 text-gray-200">End Time</label>
+                        <input type="time" id="endTime" class="border border-gray-600 rounded-lg p-2 w-full bg-gray-700 text-white">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block mb-1 text-gray-200">Activity</label>
+                    <select id="activitySelect" class="border border-gray-600 rounded-lg p-2 w-full bg-gray-700 text-white">
+                        <option value="">-- Select activity --</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Exercise">Exercise</option>
+                        <option value="Work">Work</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Nap">Nap</option>
+                        <option value="Dinner">Dinner</option>
+                    </select>
+                </div>
+
+                <div class="text-center mb-4">
+                    <button type="button" onclick="addActivity()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Add Activity</button>
+                </div>
+
+                <div id="activityList" class="mb-4 p-4 bg-gray-800 rounded-lg shadow-inner">
+                    <!-- Activities will render here -->
+                </div>
+
+                <!-- Invisible input storing JSON -->
+                <input type="hidden" name="activities" id="activitiesInput">
+
+                <div class="text-center">
+                    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Save to Database</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+let activities = [];
+
+function renderActivities() {
+    const container = document.getElementById('activityList');
+    container.innerHTML = '';
+    if (activities.length === 0) {
+        container.innerHTML = '<p class="text-center text-gray-400">No activities added yet.</p>';
+    } else {
+        activities.forEach((act, idx) => {
+            const div = document.createElement('div');
+            div.className = 'p-2 border-b border-gray-600 flex justify-between';
+            div.innerHTML = `
+                <span>${act.start_time} - ${act.end_time}: ${act.activity}</span>
+                <button type="button" onclick="removeActivity(${idx})" class="text-red-500 hover:text-red-700">Delete</button>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    // Update hidden input
+    document.getElementById('activitiesInput').value = JSON.stringify(activities);
+}
+
+function addActivity() {
+    const start = document.getElementById('startTime').value;
+    const end = document.getElementById('endTime').value;
+    const selectedActivity = document.getElementById('activitySelect').value;
+
+    if (!start || !end || !selectedActivity) {
+        alert('Please fill in time and select activity.');
+        return;
+    }
+
+    activities.push({ start_time: start, end_time: end, activity: selectedActivity });
+
+    // Clear inputs
+    document.getElementById('startTime').value = '';
+    document.getElementById('endTime').value = '';
+    document.getElementById('activitySelect').value = '';
+
+    renderActivities();
+}
+
+function removeActivity(idx) {
+    activities.splice(idx, 1);
+    renderActivities();
+}
+
+renderActivities();
+</script>
+
+
+
+
+
+<div class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center flex-col p-8">
+    <div class="flex flex-col items-center w-full max-w-xl">
+        
+        <div class="text-center mb-6 w-full">
+            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">
+                Track Your Calories!
+            </h1>
+            <hr class="w-1/4 mx-auto h-1 bg-green-500 rounded border-0 dark:bg-green-600">
+        </div>
+
+        <form id="food-form" class="w-full p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-xl font-bold mb-6 text-gray-900 dark:text-white text-center">Food Entry</h2>
+
+            <div class="mb-4 flex space-x-4">
+                <div class="flex-1">
+                    <label for="food-input-1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Food 1</label>
+                    <input 
+                        type="text" 
+                        id="food-input-1" 
+                        name="food-1"
+                        class="food-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500" 
+                        placeholder="e.g., Rice, Banana" 
+                        required
+                    >
+                </div>
+
+                <div class="w-24">
+                    <label for="qty-input-1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Qty (g)</label>
+                    <input 
+                        type="number" 
+                        id="qty-input-1"
+                        name="qty-1"
+                        class="qty-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+                        placeholder="100"
+                        min="1"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div id="additional-foods"></div>
+
+            <div class="flex justify-between items-center mt-6">
+                <button 
+                    type="button" 
+                    id="add-food-button" 
+                    class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800 transition duration-150"
+                >
+                    Add More Food
+                </button>
+                
+                <button 
+                    type="submit" id="submit-food-button"
+                    class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800 transition duration-150"
+                >
+                    Calculate Calories
+                </button>
+            </div>
+        </form>
+        
+        <div id="calorie-result-container" class="mt-6 w-full max-w-xl min-h-[50px]"></div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.getElementById('suggestion-result-container');
+    if (!container) return;
+
+    const age = container.dataset.age;
+    const sleep = container.dataset.sleep;
+    const weight = container.dataset.weight;
+    const height = container.dataset.height;
+    const exercise = container.dataset.exercise;
+    const smoke = container.dataset.smoke;
+
+    const values = [age, sleep, weight, height, exercise, smoke].join(',');
+    if (!values.replace(/,/g, '').trim()) return;
+
+    const list = document.getElementById('suggestions-list');
+    list.innerHTML = `<p>Loading suggestions...</p>`;
+
+    try {
+        const encodedData = encodeURIComponent(values);
+        const response = await fetch(`/suggestion/${encodedData}/`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+
+        if (!data.suggestions || !data.suggestions.length) {
+            list.innerHTML = `<p>No suggestions available.</p>`;
+            return;
+        }
+
+        const suggestionsHTML = data.suggestions.map(s => `<li>${s}</li>`).join('');
+        list.innerHTML = `<ul class="list-disc list-inside">${suggestionsHTML}</ul>`;
+    } catch (error) {
+        list.innerHTML = `<p>Error: ${error.message}</p>`;
+    }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // --- Element references ---
+    const form = document.getElementById("food-form");
+    const addFoodButton = document.getElementById("add-food-button");
+    const submitFoodButton = document.getElementById("submit-food-button");
+    const foodsContainer = document.getElementById("additional-foods");
+    const resultContainer = document.getElementById("calorie-result-container");
+
+    let nextFoodIndex = 2; // Start from Food 2 after existing Food 1 row
+
+    // Utility: Enable button
+    function enableSubmitButton() {
+        submitFoodButton.removeAttribute('disabled');
+        submitFoodButton.classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+
+    // Utility: Disable button
+    function disableSubmitButton() {
+        submitFoodButton.setAttribute('disabled', 'disabled');
+        submitFoodButton.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+
+    // Utility: Toggle submit button depending on input contents
+    function toggleSubmitButton() {
+        const allInputs = document.querySelectorAll("#food-form input[type='text'], #food-form input[type='number']");
+        const hasContent = Array.from(allInputs).some(input => input.value.trim() !== "");
+        if (hasContent) enableSubmitButton();
+        else {
+            disableSubmitButton();
+            clearResult();
+        }
+    }
+
+    // Utility: Clear previous result
+    function clearResult() {
+        resultContainer.innerHTML = "";
+    }
+
+    // Render results
+    function displayCalorieResult(data) {
+    let foodItems = (data.details || []).map(item => `
+        <li>${item.input}${item.match ? ' → ' + item.match : ''}: ${item.calories_added || 0} kcal (${item.quantity || 0} g)</li>
+    `).join("");
+
+    resultContainer.innerHTML = `
+        <div class="p-4 bg-green-100 border-l-4 border-green-500 text-green-700 
+                    dark:bg-green-900 dark:border-green-700 dark:text-green-200 
+                    rounded-lg shadow-lg" role="alert">
+            <p class="font-bold text-lg mb-1">Total Calories: ${data.total_calories} kcal</p>
+            <p class="font-semibold text-md mb-2">Breakdown:</p>
+            <ul class="list-disc pl-5 mt-2 text-sm">
+                ${foodItems}
+            </ul>
+        </div>
+    `;
+}
+
+    // Add new food row
+    addFoodButton.addEventListener("click", () => {
+        const newIndex = nextFoodIndex++;
+
+        const foodRow = document.createElement("div");
+        foodRow.classList.add("mb-4", "flex", "space-x-4");
+        foodRow.innerHTML = `
+            <div class="flex-1">
+                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Food ${newIndex}</label>
+                <input type="text" name="food-${newIndex}"
+                       class="food-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500" 
+                       placeholder="e.g., Egg, Potato" required>
+            </div>
+
+            <div class="w-24">
+                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Qty (g)</label>
+                <input type="number" name="qty-${newIndex}"
+                       class="qty-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+                       placeholder="100" min="1" required>
+            </div>
+        `;
+
+        foodsContainer.appendChild(foodRow);
+        toggleSubmitButton();
+    });
+
+    // Submit handler
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearResult();
+
+        // 1. Collect food and quantity data
+        const foodInputs = document.querySelectorAll(".food-input");
+        const qtyInputs = document.querySelectorAll(".qty-input");
+
+        const foodData = [];
+        foodInputs.forEach((input, i) => {
+            const foodName = input.value.trim();
+            const qty = qtyInputs[i].value.trim();
+            if (foodName && qty) {
+                foodData.push(`${foodName}=${qty}`);
+            }
+        });
+
+        if (!foodData.length) {
+            alert("Please enter at least one food and quantity");
+            return;
+        }
+
+        // Build API URL
+        const foodParam = encodeURIComponent(foodData.join(","));
+        const url = `/calculate-calories/${foodParam}/`;
+
+        // Disable button during request
+        disableSubmitButton();
+        resultContainer.innerHTML = `<p class="text-center text-blue-500 dark:text-blue-300">Calculating...</p>`;
+
+        try {
+            // Fetch request
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Error: ${response.statusText}`);
+
+            const result = await response.json();
+            displayCalorieResult(result);
+
+        } catch (err) {
+            resultContainer.innerHTML = `
+                <p class="text-center text-red-600 dark:text-red-400">Error: ${err.message}</p>
+            `;
+        } finally {
+            enableSubmitButton();
+        }
+    });
+
+    // Initial state check for button enable/disable
+    form.addEventListener("input", toggleSubmitButton);
+    toggleSubmitButton();
+
+});
+</script>
+<script>
+
+const options = {
+  colors: ["#1A56DB", "#FDBA8C"],
+  series: [
+    {
+      name: "BMR",
+      color: "#1A56DB",
+      data: [
+        { x: "Mon", y: 231 },
+        { x: "Tue", y: 122 },
+        { x: "Wed", y: 63 },
+        { x: "Thu", y: 421 },
+        { x: "Fri", y: 122 },
+        { x: "Sat", y: 323 },
+        { x: "Sun", y: 111 },
+      ],
+    },
+    {
+      name: "YOUR CONSUMED",
+      color: "#FDBA8C",
+      data: [
+        { x: "Mon", y: 232 },
+        { x: "Tue", y: 113 },
+        { x: "Wed", y: 341 },
+        { x: "Thu", y: 224 },
+        { x: "Fri", y: 522 },
+        { x: "Sat", y: 411 },
+        { x: "Sun", y: 243 },
+      ],
+    },
+  ],
+  chart: {
+    type: "bar",
+    height: "320px",
+    fontFamily: "Inter, sans-serif",
+    toolbar: {
+      show: false,
+    },
+  },
+  plotOptions: {
+    bar: {
+      horizontal: false,
+      columnWidth: "70%",
+      borderRadiusApplication: "end",
+      borderRadius: 8,
+    },
+  },
+  tooltip: {
+    shared: true,
+    intersect: false,
+    style: {
+      fontFamily: "Inter, sans-serif",
+    },
+  },
+  states: {
+    hover: {
+      filter: {
+        type: "darken",
+        value: 1,
+      },
+    },
+  },
+  stroke: {
+    show: true,
+    width: 0,
+    colors: ["transparent"],
+  },
+  grid: {
+    show: false,
+    strokeDashArray: 4,
+    padding: {
+      left: 2,
+      right: 2,
+      top: -14
+    },
+  },
+  dataLabels: {
+    enabled: false,
+  },
+  legend: {
+    show: false,
+  },
+  xaxis: {
+    floating: false,
+    labels: {
+      show: true,
+      style: {
+        fontFamily: "Inter, sans-serif",
+        cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
+      }
+    },
+    axisBorder: {
+      show: false,
+    },
+    axisTicks: {
+      show: false,
+    },
+  },
+  yaxis: {
+    show: false,
+  },
+  fill: {
+    opacity: 1,
+  },
+}
+
+if(document.getElementById("column-chart") && typeof ApexCharts !== 'undefined') {
+  const chart = new ApexCharts(document.getElementById("column-chart"), options);
+  chart.render();
+}
+
+</script>
+
+
+<script>
+const valueInput = document.getElementById('data');
+const labelsInput = document.getElementById('labels');
+
+if (valueInput && labelsInput) {
+    const data = JSON.parse(valueInput.getAttribute('value'));
+    const labels = JSON.parse(document.getElementById('labels').dataset.value)
+
+    const getChartOptions = () => {
+      return {
+        series: data,
+        colors: ["#1C64F2", "#16BDCA", "#FDBA8C", "#E74694","16BDAB","16BCBD"],
+        chart: {
+          height: 320,
+          width: "100%",
+          type: "donut",
+        },
+        plotOptions: {
+          pie: {
+            donut: {
+              size: "80%",
+              labels: {
+                show: true,
+                name: { show: true, offsetY: 20 },
+                total: { showAlways: false, show: false },
+                value: { show: false },
+              }
+            }
+          }
+        },
+        labels: labels,
+        dataLabels: { enabled: false },
+        legend: { position: "bottom" },
+      }
+    }
+
+    const chart = new ApexCharts(document.getElementById("donut-chart"), getChartOptions());
+    chart.render();
+}
+</script>
+
+{% endblock %}

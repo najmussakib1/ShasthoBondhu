@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Health Goals & Plans{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 dark:bg-gray-900 py-12 px-4 md:px-8">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Monthly Health Goals & Plans</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-300">According to our Session Plans, here are your suggested goals to track and improve your health.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+    
+    <!-- Goal 1 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/water.png" alt="Drink Water" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Hydration</h3>
+      <p class="text-gray-600 dark:text-gray-400">Drink at least 8 glasses of water every day.</p>
+    </div>
+
+    <!-- Goal 2 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/steps.png" alt="Daily Steps" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Move More</h3>
+      <p class="text-gray-600 dark:text-gray-400">Aim for 10,000 steps daily to stay active.</p>
+    </div>
+
+    <!-- Goal 3 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/meditation.png" alt="Mindfulness" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Mental Wellbeing</h3>
+      <p class="text-gray-600 dark:text-gray-400">Practice mindfulness or meditation for 10 minutes every day.</p>
+    </div>
+
+    <!-- Goal 4 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/consult.png" alt="Doctor Visit" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Regular Checkup</h3>
+      <p class="text-gray-600 dark:text-gray-400">Complete your physical exams as directed each month.</p>
+    </div>
+
+    <!-- Goal 5 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/fruit.png" alt="Healthy Diet" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Eat Healthy</h3>
+      <p class="text-gray-600 dark:text-gray-400">Include 5 servings of fruits and vegetables in your meals.</p>
+    </div>
+
+    <!-- Goal 6 -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg text-center">
+      <img src="/static/sleep.png" alt="Sleep Better" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Sleep Schedule</h3>
+      <p class="text-gray-600 dark:text-gray-400">Sleep 7-8 hours each night for proper rest.</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,532 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}ShasthoBondhu--Buet_learners{% endblock %}
+
+
+{% block content %}
+{% if msg %}
+<div class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50"> <!-- Adjust top value to match navbar height -->
+    <div id="toast-default" class="flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800" role="alert">
+        <div class="inline-flex items-center justify-center shrink-0 w-8 h-8 text-blue-500 bg-blue-100 rounded-lg dark:bg-blue-800 dark:text-blue-200">
+            <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.147 15.085a7.159 7.159 0 0 1-6.189 3.307A6.713 6.713 0 0 1 3.1 15.444c-2.679-4.513.287-8.737.888-9.548A4.373 4.373 0 0 0 5 1.608c1.287.953 6.445 3.218 5.537 10.5 1.5-1.122 2.706-3.01 2.853-6.14 1.433 1.049 3.993 5.395 1.757 9.117Z"/>
+            </svg>
+            <span class="sr-only">Fire icon</span>
+        </div>
+        <div class="ms-3 text-sm font-normal">{{msg}}</div>
+        <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700" data-dismiss-target="#toast-default" aria-label="Close">
+            <span class="sr-only">Close</span>
+            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+            </svg>
+        </button>
+    </div>
+</div>
+{% endif %}
+
+<section class="bg-white dark:bg-gray-900">
+    <div class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
+        <div class="mr-auto place-self-center lg:col-span-7">
+            <h1 class="max-w-2xl mb-4 text-2xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white"><span class="text-blue-600">ShasthoBondhu</span>:Wellness At Your Fingertips</h1>
+            <p class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">From disease detection to personalized medication suggestions, all healthcare service in one ecosystem</p>
+            <a href="#" class="inline-flex items-center justify-center px-5 py-3 mr-3 text-base font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">
+                Register
+                <svg class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </a>
+            <a href="#" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
+                Connect with us!
+            </a> 
+        </div>
+        <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
+            <img src="/static/—Pngtree—realistic 3d female doctor with_21260011.png" alt="mockup">
+        </div>                
+    </div>
+</section>
+
+<div class=" bg-gray-100 dark:bg-gray-700 flex items-center justify-center flex-col p-8">
+    
+    <div class="flex flex-col items-center w-full max-w-xl">
+        
+        <div class="text-center mb-6 w-full">
+            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">
+                Detect Your Disease!
+            </h1>
+            <hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600">
+        </div>
+
+        <form id="symptom-form" class="w-full p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-xl font-bold mb-6 text-gray-900 dark:text-white text-center">Symptom Tracker</h2>
+
+            <input type="hidden" id="symptoms-data" name="symptoms_csv">
+
+            <div class="mb-4">
+                <label for="symptom-input-1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Symptom 1
+                </label>
+                <input 
+                    type="text" 
+                    id="symptom-input-1" 
+                    name="symptom-1"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" 
+                    placeholder="e.g., Headache, Fever" 
+                    required
+                >
+            </div>
+            
+            <div id="additional-symptoms">
+            </div>
+
+            <div class="flex justify-between items-center mt-6">
+                <button 
+                    type="button" 
+                    id="add-symptom-button" 
+                    class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800 transition duration-150"
+                >
+                    Add More Symptoms
+                </button>
+                
+                
+                <button 
+                    type="submit" id="submit-button"
+                    class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800 transition duration-150"
+                >
+                    Check Disease
+                </button>
+            </div>
+        </form>
+        
+        <div id="detection-result-container" class="mt-6 w-full max-w-xl min-h-[50px]">
+            </div>
+
+    </div>
+</div>
+<div class=" bg-gray-100 dark:bg-gray-900 flex items-center justify-center flex-col p-8">
+    
+    <div class="flex flex-col items-center w-full max-w-xl">
+        
+        <div class="text-center mb-6 w-full">
+            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">
+                Personalized Health suggestions!
+            </h1>
+            <hr class="w-1/4 mx-auto h-1 bg-blue-500 rounded border-0 dark:bg-blue-600">
+        </div>
+
+        <form id="symptom-form" class="w-full p-6 bg-white dark:bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-xl font-bold mb-6 text-gray-900 dark:text-white text-center">Health Suggestions</h2>
+
+            <input type="hidden" id="symptoms-data" name="symptoms_csv">
+
+            <div class="mb-4">
+                <label for="age" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Age(Years)
+                </label>
+                <input 
+                    type="text" 
+                    id="age" 
+                    name="age"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"  
+                    required
+                >
+            </div>
+            <div class="mb-4">
+                <label for="sleep" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Daily sleep cycle!(hours)
+                </label>
+                <input 
+                    type="text" 
+                    id="sleep" 
+                    name="sleep"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"  
+                    required
+                >
+            </div>
+            <div class="mb-4">
+                <label for="weight" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    weight(kg)
+                </label>
+                <input 
+                    type="text" 
+                    id="weight" 
+                    name="weight"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"  
+                    required
+                >
+            </div>
+            <div class="mb-4">
+                <label for="height" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Height(meters)
+                </label>
+                <input 
+                    type="text" 
+                    id="height" 
+                    name="height"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"  
+                    required
+                >
+            </div>
+            <div class="mb-4">
+                <label for="excercise" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Exciercise Time a day(Minute)
+                </label>
+                <input 
+                    type="text" 
+                    id="excercise" 
+                    name="excercise"
+                    class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"  
+                    required
+                >
+            </div>
+            <div class="mb-4">
+                <label for="smoke" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Do you smoke?
+                </label>
+                <select id="smoke" name="smoke"
+                              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                                     focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 
+                                     dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
+                                     dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" 
+                              required>
+                          <option value="no" selected>NO</option>
+                          <option value="yes">YES</option>
+                          <option value="occassionally">occassionally</option>
+                      </select>
+            </div>
+            <div class="flex justify-center mt-6">
+    <button 
+        type="button" 
+        id="get-suggestions-button"
+        class="text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-purple-600 dark:hover:bg-purple-700 focus:outline-none dark:focus:ring-purple-800 transition duration-150"
+    >
+        Get Health Suggestions
+    </button>
+</div>
+            </div>
+            
+        </form>
+        
+        <div id="suggestion-result-container" class="mt-6 w-full max-w-xl min-h-[50px]">
+            </div>
+
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Element References ---
+        const form = document.getElementById('symptom-form');
+        const addButton = document.getElementById('add-symptom-button');
+        const submitButton = document.getElementById('submit-button'); 
+        const additionalSymptomsDiv = document.getElementById('additional-symptoms');
+        const hiddenDataField = document.getElementById('symptoms-data');
+        const resultContainer = document.getElementById('detection-result-container'); 
+        
+        let nextSymptomIndex = 2;
+
+        // --- Safety Check ---
+        if (!submitButton || !resultContainer) {
+            console.error("Fatal Error: Missing one or more crucial elements (submit-button or detection-result-container).");
+            return; 
+        }
+        
+        // --- Utility Functions ---
+
+        /**
+         * Renders the detection result in the dedicated container.
+         * @param {string} disease The detected disease name.
+         * @param {any} symptoms The symptoms submitted (kept for defensive code, but not displayed).
+         */
+        function displayResult(disease, symptoms, precautions = []) {
+    let safeSymptoms = symptoms;
+    if (typeof symptoms === 'string') {
+        safeSymptoms = symptoms.split(',');
+    } else if (!Array.isArray(symptoms)) {
+        safeSymptoms = [String(symptoms)];
+    }
+
+    const precautionsHTML = precautions.length
+        ? `<ul class="list-disc pl-5 mt-2 text-sm text-green-700 dark:text-green-300">
+            ${precautions.map(p => `<li>${p}</li>`).join('')}
+           </ul>`
+        : `<p class="text-sm mt-2 opacity-70">No specific precautions available.</p>`;
+
+    // Encode disease name for URL
+    const encodedDisease = encodeURIComponent(JSON.stringify([disease]));
+
+    const html = `
+        <div class="p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 
+                    dark:bg-yellow-900 dark:border-yellow-700 dark:text-yellow-200 
+                    rounded-lg shadow-lg" role="alert">
+            <p class="font-bold text-lg mb-1">Potential Disease Detected:</p>
+            <p class="text-2xl font-extrabold text-blue-600 dark:text-blue-400">${disease.toUpperCase()}</p>
+            <p class="text-sm mt-2 opacity-80">
+                Please consult a registered healthcare professional for a confirmed diagnosis.
+            </p>
+
+            <div class="mt-3">
+                <p class="font-semibold text-md mb-1">Recommended Precautions:</p>
+                ${precautionsHTML}
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="/predict_doctors/${encodedDisease}/" 
+                   class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition duration-150">
+                    Recommend Doctors
+                </a>
+            </div>
+        </div>
+    `;
+    resultContainer.innerHTML = html;
+}
+
+
+
+        /**
+         * Clears the result display area.
+         */
+        function clearResult() {
+            resultContainer.innerHTML = '';
+        }
+
+        function enableSubmitButton() {
+            submitButton.removeAttribute('disabled');
+            submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function disableSubmitButton() {
+             submitButton.setAttribute('disabled', 'disabled');
+             submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        
+        function toggleSubmitButton() {
+             const allInputs = document.querySelectorAll('#symptom-form input[type="text"]');
+             const hasContent = Array.from(allInputs).some(input => input.value.trim() !== '');
+
+             if (hasContent) {
+                 enableSubmitButton();
+             } else {
+                 disableSubmitButton();
+                 clearResult();
+             }
+         }
+
+        // --- Core Submission Logic (Submit Button) ---
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault(); 
+            clearResult();
+            
+            // 1. Collect and clean symptoms
+            const allInputs = document.querySelectorAll('#symptom-form input[type="text"]');
+            const symptomArray = Array.from(allInputs)
+                .map(input => input.value.trim())
+                .filter(value => value.length > 0);
+
+            if (symptomArray.length === 0) {
+                 console.warn("No symptoms entered. Submission cancelled.");
+                 toggleSubmitButton(); 
+                 return;
+            }
+
+            const symptomsCSV = symptomArray.join(',');
+            hiddenDataField.value = symptomsCSV;
+            const encodedSymptoms = encodeURIComponent(symptomsCSV);
+
+            // 2. Disable the button and show loading state
+            disableSubmitButton();
+            resultContainer.innerHTML = `
+                <div class="flex items-center space-x-2 text-blue-600 dark:text-blue-400 p-3">
+                    <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Analyzing symptoms...</span>
+                </div>
+            `;
+            
+            const url = `/detect/${encodedSymptoms}/`;
+            
+            try {
+                // 3. Send GET Request
+                const response = await fetch(url, { 
+                    method: 'GET', 
+                    headers: { 'Accept': 'application/json' } 
+                });
+
+                // 4. Handle Response Status
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                // 5. Check if response has content before trying to read JSON
+                const contentType = response.headers.get("content-type");
+                let data = { disease: "Detection Failed", symptoms_submitted: symptomArray };
+
+                if (contentType && contentType.indexOf("application/json") !== -1) {
+                    data = await response.json();
+                } else {
+                    console.warn("Server response was OK, but the body was not JSON.");
+                }
+
+                // Success: Show the result on the page
+                console.log("Django Response Data Used for Display:", data);
+                // Call displayResult without needing the symptoms array to be perfect, 
+                // as we are no longer displaying it.
+                displayResult(data.disease, data.symptoms_submitted, data.precautions || []);
+
+
+            } catch (error) {
+                // Error handling 
+                console.error("Submission error:", error);
+                resultContainer.innerHTML = `
+                    <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-700 dark:bg-red-900 dark:border-red-700 dark:text-red-200 rounded-lg shadow-lg" role="alert">
+                        <p class="font-bold">Error:</p>
+                        <p>A critical error occurred: ${error.message}. Please check the server logs.</p>
+                    </div>
+                `;
+
+            } finally {
+                // 6. Re-enable the button
+                toggleSubmitButton(); 
+            }
+        });
+
+        // --- Add/Delete Button Logic (Rest remains unchanged) ---
+        
+        addButton.addEventListener('click', () => {
+            const newIndex = nextSymptomIndex++;
+            
+            const newSymptomContainer = document.createElement('div');
+            newSymptomContainer.classList.add('mb-4', 'flex', 'items-center', 'space-x-2');
+            newSymptomContainer.id = `symptom-group-${newIndex}`;
+
+            const newSymptomHTML = `
+                <div class="flex-grow">
+                    <label for="symptom-input-${newIndex}" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                        Symptom ${newIndex}
+                    </label>
+                    <input 
+                        type="text" 
+                        id="symptom-input-${newIndex}"
+                        name="symptom-${newIndex}"
+                        class="symptom-input bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" 
+                        placeholder="e.g., Nausea, Fatigue" 
+                        required
+                    >
+                </div>
+                <button 
+                    type="button" 
+                    data-symptom-id="${newIndex}"
+                    class="mt-auto p-2.5 text-sm font-medium text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800 delete-symptom-btn"
+                >
+                    <svg class="w-5 h-5 pointer-events-none" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 6h6v10H7V6zm2 4a1 1 0 10-2 0v4a1 1 0 102 0v-4zm4-1a1 1 0 00-2 0v4a1 1 0 102 0v-4z" clip-rule="evenodd"></path></svg>
+                </button>
+            `;
+
+            newSymptomContainer.innerHTML = newSymptomHTML;
+            additionalSymptomsDiv.appendChild(newSymptomContainer);
+
+            document.getElementById(`symptom-input-${newIndex}`).focus();
+            toggleSubmitButton();
+        });
+        
+        additionalSymptomsDiv.addEventListener('click', (e) => {
+            if (e.target.closest('.delete-symptom-btn')) {
+                const deleteButton = e.target.closest('.delete-symptom-btn');
+                const parentGroup = deleteButton.closest('.mb-4');
+                
+                parentGroup.remove();
+                
+                toggleSubmitButton();
+            }
+        });
+        
+        // Initial Input Listener
+        form.addEventListener('input', toggleSubmitButton);
+
+        // Initial state check
+        toggleSubmitButton();
+    });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const closeButtons = document.querySelectorAll("[data-dismiss-target]");
+  closeButtons.forEach(button => {
+    button.addEventListener("click", function () {
+      const target = document.querySelector(button.getAttribute("data-dismiss-target"));
+      if (target) target.remove();
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const suggestionButton = document.getElementById('get-suggestions-button');
+    const suggestionResult = document.getElementById('suggestion-result-container');
+
+    function displaySuggestions(suggestions) {
+        if (!suggestions || suggestions.length === 0) {
+            suggestionResult.innerHTML = `
+                <div class="p-4 bg-gray-100 border-l-4 border-gray-400 text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 rounded-lg shadow-lg" role="alert">
+                    <p class="font-bold">No suggestions available.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const html = `
+            <div class="p-4 bg-green-100 border-l-4 border-green-500 text-green-700 dark:bg-green-900 dark:border-green-700 dark:text-green-200 rounded-lg shadow-lg" role="alert">
+                <p class="font-bold text-lg mb-2">Personalized Health Suggestions:</p>
+                <ul class="list-disc pl-5">
+                    ${suggestions.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+        suggestionResult.innerHTML = html;
+    }
+
+    suggestionButton.addEventListener('click', async () => {
+        suggestionResult.innerHTML = `
+            <div class="flex items-center space-x-2 text-purple-600 dark:text-purple-400 p-3">
+                <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Generating suggestions...</span>
+            </div>
+        `;
+
+        // 1️⃣ Collect input values
+        const inputs = document.querySelectorAll('#symptom-form input, #symptom-form select');
+        const values = Array.from(inputs).map(i => i.value.trim()).join(',');
+
+        // 2️⃣ Encode and call endpoint
+        const encodedData = encodeURIComponent(values);
+        const url = `/suggestion/${encodedData}/`;
+
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+            const data = await response.json();
+            displaySuggestions(data.suggestions); // Expected: {"suggestions": ["...","..."]}
+        } catch (error) {
+            console.error(error);
+            suggestionResult.innerHTML = `
+                <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-700 dark:bg-red-900 dark:border-red-700 dark:text-red-200 rounded-lg shadow-lg" role="alert">
+                    <p class="font-bold">Error fetching suggestions:</p>
+                    <p>${error.message}</p>
+                </div>
+            `;
+        }
+    });
+});
+</script>
+
+
+{% endblock %}

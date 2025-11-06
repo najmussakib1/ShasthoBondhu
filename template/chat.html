@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}Ask ShasthoBondhu{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-screen bg-gray-900 text-white">
+    <!-- Header -->
+    <div class="p-6 shadow-md bg-gray-800">
+        <h2 class="text-3xl font-bold text-blue-400 text-center">ShasthoBondhu Health Assistant</h2>
+        <p class="text-center text-gray-300 mt-2">Ask health-related questions and get AI-powered responses.</p>
+        <p class="text-xs text-gray-500 text-center mt-1">⚠️ For educational purposes only. Always consult a licensed doctor.</p>
+    </div>
+
+    <!-- Chat Container -->
+    <div id="chatContainer" class="flex-1 flex flex-col space-y-4 p-6 overflow-y-auto bg-gray-900">
+        <!-- Messages will appear here -->
+    </div>
+
+    <!-- Input -->
+    <div class="p-4 bg-gray-800 flex">
+        <input id="chatInput" type="text" class="flex-1 border border-gray-700 rounded-l-lg p-3 bg-gray-900 text-white focus:outline-none focus:border-blue-500" placeholder="Type your message...">
+        <button onclick="sendMessage()" class="bg-green-600 text-white px-6 rounded-r-lg hover:bg-blue-700 ml-2">Send</button>
+    </div>
+</div>
+
+<!-- Markdown Parser -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+const chatContainer = document.getElementById("chatContainer");
+const inputEl = document.getElementById("chatInput");
+let chatHistory = JSON.parse(localStorage.getItem("chatHistory")) || [];
+
+function renderMessages() {
+    chatContainer.innerHTML = "";
+    chatHistory.forEach(msg => {
+        const msgEl = document.createElement("div");
+        msgEl.className = `p-4 rounded-lg max-w-[90%] whitespace-pre-line ${
+            msg.sender === "user" 
+                ? "bg-blue-600 text-white ml-auto" 
+                : "bg-gray-700 text-gray-200"
+        }`;
+
+        if (msg.sender === "bot") {
+            msgEl.innerHTML = marked.parse(msg.text);  // Render markdown
+            msgEl.classList.add("prose", "prose-invert");
+        } else {
+            msgEl.textContent = msg.text;
+        }
+
+        chatContainer.appendChild(msgEl);
+    });
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+async function sendMessage() {
+    const userInput = inputEl.value.trim();
+    if (!userInput) return;
+    addMessage("user", userInput);
+    inputEl.value = "";
+    addMessage("bot", "Thinking...");
+    const botReply = await getBotResponse(userInput);
+    chatHistory.pop();  // remove the “Thinking...” placeholder
+    addMessage("bot", botReply);
+}
+
+async function getBotResponse(prompt) {
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    try {
+        const response = await fetch("/healthbot/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": getCookie("csrftoken")
+            },
+            body: new URLSearchParams({ "message": prompt })
+        });
+        const data = await response.json();
+        return data.reply;
+    } catch {
+        return "Error connecting to the Health Assistant. Try again.";
+    }
+}
+
+function addMessage(sender, text) {
+    chatHistory.push({ sender, text });
+    localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
+    renderMessages();
+}
+
+renderMessages();
+</script>
+
+<style>
+/* Add basic markdown formatting support */
+.prose h1, .prose h2, .prose h3 {
+    color: #38bdf8;
+    margin-bottom: 0.5rem;
+}
+
+.prose p, .prose ul, .prose li {
+    color: #e5e7eb;
+}
+.prose ul {
+    padding-left: 1.2rem;
+}
+.prose strong {
+    color: #fff;
+}
+</style>
+
+{% endblock %}
